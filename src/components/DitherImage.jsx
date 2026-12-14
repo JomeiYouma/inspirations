@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 
 /*
- * Image tramée en 1 bit (diffusion d'erreur Atkinson), peinte dans un canvas
- * basse résolution agrandi en `pixelated`. Le masque est calculé une seule fois
- * par image ; les couleurs se repeignent instantanément (survol, etc.).
- * À l'apparition, les pixels se révèlent selon une matrice de Bayer 8×8.
+ * 1-bit dithered image (Atkinson error diffusion), painted into a low-resolution
+ * canvas scaled up with `pixelated`. The mask is computed once per image; the
+ * colours repaint instantly (hover, etc.).
+ * On appearance, the pixels are revealed following an 8×8 Bayer matrix.
  */
 
 const BAYER = [
@@ -35,12 +35,12 @@ function luminanceFromImage(img, res, square) {
   c.width = w;
   c.height = h;
   const ctx = c.getContext('2d', { willReadFrequently: true });
-  // recadrage "cover"
+  // "cover" crop
   const scale = Math.max(w / nw, h / nh);
   const dw = nw * scale;
   const dh = nh * scale;
   ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
-  const { data } = ctx.getImageData(0, 0, w, h); // lève une erreur si CORS refusé
+  const { data } = ctx.getImageData(0, 0, w, h); // throws if CORS is refused
   const lum = new Float32Array(w * h);
   for (let i = 0; i < w * h; i++) {
     lum[i] = (0.2126 * data[i * 4] + 0.7152 * data[i * 4 + 1] + 0.0722 * data[i * 4 + 2]) / 255;
@@ -48,7 +48,7 @@ function luminanceFromImage(img, res, square) {
   return { lum, w, h };
 }
 
-// Repli si l'image ne charge pas : un halo bruité, pour garder la matière.
+// Fallback when the image fails to load: a noisy halo, to keep some texture.
 function luminanceFallback(res, square, seed) {
   const w = res;
   const h = square ? res : Math.round(res * 0.66);
@@ -68,7 +68,7 @@ function luminanceFallback(res, square, seed) {
 }
 
 function normalize(lum) {
-  // étirement des niveaux sur les percentiles 2–98 + léger contraste
+  // stretch the levels over the 2nd–98th percentiles + slight contrast
   const sorted = Float32Array.from(lum).sort();
   const lo = sorted[Math.floor(sorted.length * 0.02)];
   const hi = sorted[Math.floor(sorted.length * 0.98)];
@@ -148,7 +148,7 @@ export default function DitherImage({
     };
   }, [src, res, square]);
 
-  // Apparition (une fois par masque), puis repeinture à chaque changement de couleur.
+  // Reveal (once per mask), then repaint on every colour change.
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!result || !canvas) return;
@@ -184,7 +184,7 @@ export default function DitherImage({
     }
 
     let raf;
-    // reprend là où l'apparition s'était arrêtée si les couleurs changent en cours
+    // resume where the reveal stopped if the colours change midway
     const start =
       progress.current > 0 ? performance.now() - progress.current * duration : performance.now() + delay;
     const tick = now => {

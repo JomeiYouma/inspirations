@@ -4,7 +4,7 @@ dist
 .DS_Store
 .env*
 
-# Documents de travail, hors dépôt
+# Working documents, kept out of the repository
 questionnaire.md
 notes.local.md
 src/data/inspirations.js

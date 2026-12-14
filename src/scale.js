@@ -1,16 +1,16 @@
-// Chaque axe va de la plus petite valeur des données à 100.
+// Each axis runs from the smallest value in the data to 100.
 
 export function domain(entries, key) {
   return [Math.min(...entries.map(e => e[key])), 100];
 }
 
-// Position relative (0 à 1) d'une valeur sur son axe.
+// Relative position (0 to 1) of a value on its axis.
 export function frac(v, [lo, hi]) {
   return (v - lo) / (hi - lo);
 }
 
-// Position CSS dans le graphe. La marge --inset (voir styles.css) vaut un peu plus
-// d'un rayon de disque, pour qu'aucun point ne morde sur un axe ni sur le bord.
+// CSS position in the graph. The --inset margin (see styles.css) is a little more
+// than a disc radius, so no point overlaps an axis or the edge.
 export function pos(v, d) {
   return `calc(var(--inset) + (100% - 2 * var(--inset)) * ${frac(v, d)})`;
 }

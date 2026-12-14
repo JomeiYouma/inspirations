@@ -90,7 +90,7 @@ export default function Detail({ entry, index, total, axes, origin, onClose, onP
   }, [entry.id]);
 
   const paragraphs = entry.text.split(/\n\s*\n/);
-  // les audios passent au-dessus des images et vidéos
+  // audio goes above images and videos
   const sounds = entry.media?.filter(m => m.type === 'audio') ?? [];
   const visuals = entry.media?.filter(m => m.type !== 'audio') ?? [];
 

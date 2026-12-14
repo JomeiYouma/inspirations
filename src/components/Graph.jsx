@@ -62,7 +62,7 @@ export default function Graph({ axes, entries, onOpen }) {
   return (
     <div className="graph">
       <div className="plot">
-        {/* grille */}
+        {/* grid */}
         {tx.map(t => (
           <span key={`gx${t}`} className="grid-x" style={{ left: pos(t, dx) }} />
         ))}
@@ -74,7 +74,7 @@ export default function Graph({ axes, entries, onOpen }) {
         <span className="axis axis-x" />
         <span className="axis axis-y" />
 
-        {/* graduations */}
+        {/* ticks */}
         {tx.map(t => (
           <span key={t} className="tick tick-x" style={{ left: pos(t, dx) }}>
             {t}
@@ -89,7 +89,7 @@ export default function Graph({ axes, entries, onOpen }) {
         <span className="axis-title axis-title-x">{axes.x.label} →</span>
         <span className="axis-title axis-title-y">↑ {axes.y.label}</span>
 
-        {/* repères du point survolé */}
+        {/* guides for the hovered point */}
         {hot && (
           <>
             <span className="guide guide-v" style={{ left: `${pos(hot.x, dx)}`, height: `${pos(hot.y, dy)}` }} />
