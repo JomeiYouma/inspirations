@@ -53,7 +53,7 @@ button {
   outline-offset: 4px;
 }
 
-/* barres de défilement : fil fin, couleur cendre, orange au survol */
+/* scrollbars: thin line, ash colour, signal colour on hover */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--ash) transparent;
@@ -90,7 +90,7 @@ button {
   image-rendering: pixelated;
 }
 
-/* ─── Fond tramé (React Bits · Dither) ─────────────────────────────────── */
+/* ─── Dithered background (React Bits · Dither) ───────────────────────── */
 
 .bg {
   position: fixed;
@@ -112,7 +112,7 @@ main {
   height: 100%;
 }
 
-/* ─── Graphe ───────────────────────────────────────────────────────────── */
+/* ─── Graph ────────────────────────────────────────────────────────────── */
 
 .graph {
   position: absolute;
@@ -167,7 +167,7 @@ main {
   width: 1px;
 }
 
-/* têtes de flèche en pixels */
+/* pixel arrowheads */
 .axis-x::after,
 .axis-y::after {
   content: '';
@@ -228,7 +228,7 @@ main {
   left: -6px;
 }
 
-/* repères du survol */
+/* hover guides */
 .guide {
   position: absolute;
   pointer-events: none;
@@ -322,7 +322,7 @@ main {
   color: var(--signal);
 }
 
-/* ─── Panneau de détail ────────────────────────────────────────────────── */
+/* ─── Detail panel ─────────────────────────────────────────────────────── */
 
 .detail {
   position: fixed;
@@ -334,7 +334,7 @@ main {
   will-change: clip-path;
 }
 
-/* trame fine en fond du panneau */
+/* fine dither pattern behind the panel */
 .detail::before {
   content: '';
   position: absolute;
@@ -542,7 +542,7 @@ main {
   margin-top: 0;
 }
 
-/* ─── Lecteur audio ────────────────────────────────────────────────────── */
+/* ─── Audio player ─────────────────────────────────────────────────────── */
 
 .player {
   display: grid;
@@ -631,7 +631,7 @@ main {
   color: var(--bone);
 }
 
-/* ─── Liens ────────────────────────────────────────────────────────────── */
+/* ─── Links ────────────────────────────────────────────────────────────── */
 
 .detail-links {
   display: flex;
@@ -726,7 +726,7 @@ main {
   color: var(--signal);
 }
 
-/* ─── Petits écrans ────────────────────────────────────────────────────── */
+/* ─── Small screens ────────────────────────────────────────────────────── */
 
 @media (max-width: 720px) {
   :root {

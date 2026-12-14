@@ -9,7 +9,7 @@ function fmt(t) {
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
-// Crêtes de la forme d'onde, normalisées entre 0 et 1 ; null tant qu'elles ne sont pas prêtes.
+// Waveform peaks, normalised between 0 and 1; null until they are ready.
 function usePeaks(src) {
   const [peaks, setPeaks] = useState(null);
 
@@ -83,7 +83,7 @@ export default function AudioPlayer({ src, title }) {
     const a = audioRef.current;
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       e.preventDefault();
-      e.stopPropagation(); // ne pas changer de fiche
+      e.stopPropagation(); // do not switch to another entry
       a.currentTime += e.key === 'ArrowRight' ? 5 : -5;
     } else if (e.key === 'Home') {
       e.preventDefault();

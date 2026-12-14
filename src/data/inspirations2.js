@@ -1,32 +1,32 @@
 /*
- * ─── Données ────────────────────────────────────────────────────────────────
+ * ─── Data ───────────────────────────────────────────────────────────────────
  *
  * AXES
- *   x : E, vecteur d'émotion (ce que ça me procure), sur 100.
- *   y : P, vecteur de production (la part de mon travail qui y fait appel), sur 100.
- *   Chaque axe va de la plus petite valeur des entrées à 100 (voir src/scale.js).
+ *   x: E, emotion vector (what it makes me feel), out of 100.
+ *   y: P, production vector (how much of my work draws on it), out of 100.
+ *   Each axis runs from the smallest value among the entries to 100 (see src/scale.js).
  *
- * ENTRÉE
- *   id       identifiant court, sert aussi de numéro affiché ("01", "02"…)
- *   title    nom de l'inspiration
- *   x, y     scores E et P (sur 100)
- *   image    image du point, recadrée en cercle. Mettre les fichiers dans
- *            /public/images et écrire '/images/mon-fichier.jpg'.
- *            Tant que le fichier n'existe pas, un halo tramé le remplace.
- *   text     paragraphe. Les doubles sauts de ligne créent des paragraphes.
- *   media    liste de contenus :
+ * ENTRY
+ *   id       short identifier, also used as the displayed number ("01", "02"…)
+ *   title    name of the inspiration
+ *   x, y     E and P scores (out of 100)
+ *   image    image of the point, cropped to a circle. Put the files in
+ *            /public/images and write '/images/my-file.jpg'.
+ *            Until the file exists, a dithered halo replaces it.
+ *   text     paragraph. Double line breaks create paragraphs.
+ *   media    list of content items:
  *              { type: 'image', src: '/images/x.jpg', caption: '…' }
- *              { type: 'video', src: '/videos/x.mp4', caption: '…' }   (fichier)
+ *              { type: 'video', src: '/videos/x.mp4', caption: '…' }   (file)
  *              { type: 'embed', src: 'https://www.youtube.com/embed/ID' } (YouTube, Vimeo…)
  *              { type: 'audio', src: '/musics/x.mp3' }
- *   links    liens vers l'œuvre, ouverts dans un nouvel onglet :
+ *   links    links to the work, opened in a new tab:
  *              { label: 'Instagram', href: 'https://…' }
  *
- * Les notes de travail (sources, vérifications) vivent dans notes.local.md,
- * à la racine, hors du dépôt.
+ * Working notes (sources, checks) live in notes.local.md at the root, outside
+ * the repository.
  *
- * Les images externes doivent autoriser le CORS pour être tramées ;
- * le plus simple est de tout placer dans /public.
+ * External images must allow CORS to be dithered; the simplest option is to put
+ * everything in /public.
  */
 
 export const axes = {
@@ -34,7 +34,7 @@ export const axes = {
   y: { label: 'vecteur de production', short: 'P' }
 };
 
-// Texte d'introduction du dossier ; conservé ici, pas affiché pour l'instant.
+// Introduction text, shown in the intro overlay (src/components/Intro.jsx).
 export const prelude = `L'inspiration est pour moi un concept spontané dont la logique m'échappe souvent — sans doute parce que mon expression artistique ne se résume qu'aux pas balancés d'une valse d'émotions et de sentiments qui me traversent. Il m'est donc plus familier de répondre à cette attente en convoquant une création de référence ou une esthétique personnellement développée, plutôt que de témoigner d'une « inspiration » tant fantasmée.
 
 D'ailleurs, la majorité des expériences qui ont forgé mon inspiration viennent probablement d'un agrégat de mes expériences personnelles plutôt que de telle ou telle œuvre précise. C'est en partie ce qui rend l'exercice difficile : au-delà de la recherche d'esthétiques qui m'attirent, ou de valeurs que j'aimerais faire miennes ou suivre, expliquer comment une œuvre, une personne ou une expérience m'inspire relève souvent de l'intuition plus que de l'analyse.
